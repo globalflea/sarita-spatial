@@ -1,0 +1,68 @@
+[package]
+name = "sarita-spatial"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+authors = ["globalflea <globalflea@users.noreply.github.com>"]
+description = "High-performance in-memory spatial database, 2D/3D volumetric index, and real-time geofencing in modern idiomatic Rust"
+license = "Apache-2.0"
+repository = "https://github.com/globalflea/sarita-spatial"
+readme = "README.md"
+keywords = ["spatial", "geofence", "r-tree", "tile38"]
+categories = ["algorithms", "data-structures", "database-implementations"]
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib", "staticlib"]
+
+[features]
+# `async`: Tokio channels for live geofence subscriptions and the WAL-backed storage (export, compaction,
+# replication). `server`: the Axum HTTP/WebSocket and RESP server. Both on by default; crates that only need the
+# geometry, index and geofence evaluation turn default features off.
+default = ["server"]
+async = ["dep:tokio", "sarita-core/async"]
+server = ["async", "dep:axum", "dep:tokio-tungstenite", "dep:futures-util", "dep:bytes"]
+
+[dependencies]
+thiserror = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.43", features = ["full"], optional = true }
+axum = { version = "0.8", features = ["ws"], optional = true }
+tokio-tungstenite = { version = "0.29", default-features = false, features = ["handshake"], optional = true }
+futures-util = { version = "0.3", default-features = false, features = ["alloc", "sink"], optional = true }
+bytes = { version = "1.10", optional = true }
+parking_lot = "0.12"
+tracing = "0.1"
+sarita-core = { git = "https://github.com/globalflea/sarita-core", tag = "v0.1.0", default-features = false }
+
+[dev-dependencies]
+proptest = "1.6"
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
+tempfile = "3.17"
+
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = { level = "allow", priority = 0 }
+doc_markdown = { level = "allow", priority = 0 }
+cast_precision_loss = { level = "allow", priority = 0 }
+cast_possible_truncation = { level = "allow", priority = 0 }
+cast_sign_loss = { level = "allow", priority = 0 }
+similar_names = { level = "allow", priority = 0 }
+manual_midpoint = { level = "allow", priority = 0 }
+must_use_candidate = { level = "allow", priority = 0 }
+missing_panics_doc = { level = "allow", priority = 0 }
+float_cmp = { level = "allow", priority = 0 }
+unreadable_literal = { level = "allow", priority = 0 }
+cast_lossless = { level = "allow", priority = 0 }
+cast_possible_wrap = { level = "allow", priority = 0 }
+needless_pass_by_value = { level = "allow", priority = 0 }
+redundant_closure_for_method_calls = { level = "allow", priority = 0 }
+items_after_statements = { level = "allow", priority = 0 }
+many_single_char_names = { level = "allow", priority = 0 }

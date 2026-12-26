@@ -1,0 +1,30 @@
+Sarita Spatial
+Copyright 2026 the Sarita project authors
+
+The commands, their options and the geofence vocabulary follow those of Tile38 (https://github.com/tidwall/tile38),
+Copyright (c) 2016 Josh Baker. Tile38 is a separate project; it does not endorse this one.
+
+src/geometry/quadkey.rs:
+Derived from Tile38, internal/bing/bing.go and internal/bing/ext.go (https://github.com/tidwall/tile38),
+Copyright (c) 2016 Josh Baker, MIT (LICENSES/tile38.txt).
+Changed: translated from Go to Rust; invalid levels and keys give errors.
+
+src/geometry/quadkey.rs, by way of the first of the Tile38 files named above:
+Derived from the C# sample of the article "Bing Maps Tile System" (https://github.com/MicrosoftDocs/bingmaps-docs),
+Copyright (c) 2006-2009 Microsoft Corporation, MIT (LICENSES/bing-maps-docs.txt).
+Changed: translated from C# to Go by Tile38, and from Go to Rust here.
+
+The clipping in src/geometry/rect_clipper.rs:
+Derived from Tile38, internal/clip/clip.go (https://github.com/tidwall/tile38),
+Copyright (c) 2016 Josh Baker, MIT (LICENSES/tile38.txt).
+Changed: translated from Go to Rust; segments are clipped in a loop, not by recursion.
+
+The function point_in_ring in src/geometry/polygon.rs:
+Derived from PNPOLY by W. Randolph Franklin (http://www.ecse.rpi.edu/~wrf/Research/Short_Notes/pnpoly.html),
+Copyright (c) 1970-2003, Wm. Randolph Franklin, the notice in the named file (LICENSES/pnpoly.txt).
+Changed: point_in_ring was rewritten in Rust; a ring of fewer than 3 points contains nothing.
+
+The functions haversine_distance, initial_bearing, destination_point and cross_track_distance in src/geometry/geodesic.rs:
+Derived from latlon-spherical.js of the geodesy library by Chris Veness (https://github.com/chrisveness/geodesy),
+Copyright (c) 2014 Chris Veness, MIT (LICENSES/geodesy.txt).
+Changed: rewritten in Rust; rounding errors are clamped, longitudes are wrapped in another way, and the cross-track distance has no sign.
